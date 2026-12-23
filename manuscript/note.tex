@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Negative answers to the entanglement converse questions of Carrozza, Chevrier and Lionni},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Multipartite entanglement; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Negative answers to the entanglement converse questions of Carrozza, Chevrier and Lionni}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{23 December 2026}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer both parts of the open question after Corollary~7 of Carrozza, Chevrier and Lionni (arXiv:2611.27660v1, p.~5) negatively by showing that every ordered contraction of the four-qubit cluster state of Briegel and Raussendorf has rank one. A single phase gives examples missed by both tests for every number of qubits from four onwards. For nonconstant bits repeated on at least two qubits each, detection has a simple criterion at every integer order greater than one. Each step between distinct blocks must join dependent bits, and this condition suffices. Every simple graph on at least two vertices occurs as the dependence graph of an irreducibly entangled state of this form.
+\end{abstract}
+
+\section{The two converses}
+Does irreducible entanglement force positivity of either monotone of
+Carrozza, Chevrier and Lionni? A four-qubit example rules out both
+possibilities.
+For a pure state of $D\ge3$ finite-dimensional parties, irreducibility means
+that the state cannot be expressed, up to local isometries, as a tensor
+product of states each supported on a proper subset of the parties
+\cite[Definition~1, (9), p.~2]{ccl}. The subsets can overlap. At each
+party we group all its tensor factors, taking a one-dimensional space
+for an absent party. The two states being compared may embed isometrically
+into common local spaces, with a final local unitary absorbed into one
+embedding \cite[Definition~2.2, p.~9]{lu}.
+
+For a permutation $\sigma$ of the parties, let $A_\sigma$ denote the open
+graph contraction of \cite[(24), p.~4]{ccl}. Write $X_\sigma=A_\sigma
+A_\sigma^\dagger$. For integers $n\ge2$ the two tests use
+\cite[(25)--(26), (30)--(31), pp.~4--5]{ccl}
+\[
+ R_\sigma^{(n)}=-\log\frac{\tr(X_\sigma^n)}{(\tr X_\sigma)^n},
+ \qquad R^{(n)}=\frac{1}{D!}\sum_\sigma R_\sigma^{(n)}.
+\]
+Corollary~7 of \cite[p.~5]{ccl} gives irreducibility whenever
+$R_\sigma^{(n)}>0$. Immediately after Corollary~7 the authors write
+\begin{quote}
+``In general, whether the converse implication also holds (for
+$R_\sigma^{(n)}$ or its color-symmetric version $R^{(n)}$) remains an
+open question.''
+\end{quote}
+Consider the
+four-qubit cluster state
+\begin{equation}
+ \tfrac12(\ket{0000}+\ket{0011}+\ket{1100}-\ket{1111}),
+\end{equation}
+in the form given up to local unitaries by Briegel and Raussendorf
+\cite[(4), p.~2]{br} and denoted by $\ket{C_1}$ in Gour and Wallach
+\cite[(3), p.~2]{gw}. Changing the minus sign to a plus gives a product
+of Bell pairs. Every ordering gives the same matrix for these two states.
+
+For three qubits the answer to each converse question is yes, by
+Proposition~8 of \cite[p.~5]{ccl} and averaging. Theorem~6 there also
+gives positivity on irreducible spectral hypergraph-tensor states.
+The six-tensor ladder mentioned in the note added to \cite[v2, p.~6]{ccl} is
+a different operator \cite[pp.~4, 37, Proposition~A.5]{mel}.
+
+\section{What the ordered matrices measure}
+Let $m\ge2$ and take $m$ blocks with $r_i\ge2$ qubits in block $i$.
+Write $x_i^{r_i}$ for $r_i$ repetitions of a bit $x_i$. We use the
+repetition isometries of Augusiak, Demianowicz, Tura and Ac\'in
+\cite[pp.~3--4, Applications and (12)]{adt} to form
+\begin{equation}
+ \ket{\psi}=\sum_{x\in\{0,1\}^m}c_x\ket{x_1^{r_1}\cdots x_m^{r_m}},
+ \qquad c_x\in\mathbb C,\quad \sum_x |c_x|^2=1.
+\end{equation}
+Those authors explain how symmetric block embeddings preserve genuine
+multipartite entanglement. Here we compare irreducibility in the sense
+of~(9) of \cite{ccl} with what the ordered matrices retain.
+
+\begin{theorem}\label{main}
+Let $\psi$ have complex amplitudes $c_x$ on the strings obtained by
+repeating each of $m\ge2$ bits $x_i$ on $r_i\ge2$ qubits, and zero
+elsewhere. Suppose $p(x)=|c_x|^2$ is a probability law under which
+each bit takes both values with positive probability. 
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item $\psi$ is irreducibly entangled exactly when every matrix
+$(c_{x_S,x_{S^c}})$, with rows and columns indexed by the bits on
+opposite sides of a nonempty proper subset $S$ of the $m$ blocks,
+has rank at least two.
+\item Let $w_1,\ldots,w_D$ be the block labels in any ordering $\sigma$
+of the $D=\sum_i r_i$ qubits. Put $P_{ij}(u,v)=\Pr_p(x_i=u,x_j=v)$
+for bits $u,v$, including $i=j$. The open graph matrix $A_\sigma$
+of Carrozza, Chevrier and Lionni is zero outside the submatrix on rows and columns $00,11$.
+On these rows and columns, in input-row convention, it is
+\begin{equation}\label{product}
+ P_{w_1w_2}P_{w_2w_3}\cdots P_{w_{D-1}w_D}.
+\end{equation}
+For each integer $n\ge2$ the ordered monotone $R_\sigma^{(n)}$ is
+positive exactly when every transition between different blocks joins
+dependent bits. Otherwise it is zero. The color average $R^{(n)}$ is
+positive exactly when some ordering has this property.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Cuts.}
+For a cut between whole blocks the amplitude matrix is the indicated
+matrix padded with zeros. Rank one gives a product across that cut.
+If the cut splits a block, choose two nonzero strings differing on
+that block. They give distinct rows and columns. The two crossed
+strings are absent because they break the repetition, so the resulting
+minor is nonzero. In particular, all single-qubit Schmidt ranks are two.
+
+\emph{Overlapping supports.}
+Schmidt ranks are unchanged by local isometries, since each embedded
+Schmidt basis remains orthonormal. They multiply under grouped products,
+by tensoring Schmidt decompositions. In any proposed decomposition,
+the single-qubit rank two therefore comes from exactly one factor at
+each party, with all other factors of rank one there. Assign each party
+to that unique factor. Take any factor to which a party was assigned.
+Its assigned set $T$ is nonempty and lies inside its proper support.
+
+A pure factor of rank one at a party splits off a local vector there
+by Schmidt decomposition. Removing it preserves all other single-party
+ranks, so all such vectors can be removed successively. For the chosen
+factor we can split off every party outside $T$, and for each other
+factor every party in $T$. Hence every factor has rank one across
+$T\mid T^c$, contradicting the cut calculation when all the stated ranks are at least two.
+
+
+\emph{Contractions.}
+For consecutive qubits $s,t$ with reduced density matrix $\rho_{st}$,
+use the realignment
+\[
+ B_{st}[(u,u'),(v,v')]=\langle uv|\rho_{st}|u'v'\rangle .
+\]
+For the operator correspondence and index conventions see
+\cite[Theorem~17, p.~11]{ru}, \cite[(2), p.~3]{cw} and
+\cite[p.~3]{aub}. Products along closed paths occur in Williamson
+et al.\ \cite[pp.~2--3]{will} and, with partial transposes, in
+Bhosale, Shuddhodan and Lakshminarayan \cite[(11), p.~3]{bsl}.
+The joint realignment moments of \cite[(115), (120), pp.~32--33]{lu}
+are the corresponding cyclic constructions.
+
+In (24) of \cite[p.~4]{ccl}, each vertical edge identifies a spectator
+index of the amplitude with its conjugate counterpart. Summing them
+traces out all but $s,t$. Thus the column contributes $B_{st}$ when
+the white vertex is above the black one, and swaps both pairs of
+indices when their positions reverse. The internal horizontal strands
+sum the shared pairs, giving matrix multiplication. We index rows by
+the input pair and columns by the output pair. Using output rows
+transposes the product, with a possible endpoint swap for the dual basis.
+
+Group the paired indices as $(00,11)$ and $(01,10)$. If $s,t$ belong
+to different blocks $i,j$, a copy of each retained bit is traced out.
+The two strings in any surviving term must therefore agree everywhere.
+The column is $P_{ij}\oplus 0$. If $s,t$ belong to the same block $i$,
+constancy forces $u=v$ and $u'=v'$. Hence $B_{st}$ is diagonal and
+its first block is $P_{ii}=\operatorname{diag}(\Pr(x_i=0),\Pr(x_i=1))$.
+The other block may retain coherences when $r_i=2$. Pair swaps fix
+the first block pointwise and preserve the second. Every ordering
+changes blocks at least once, killing the second block in the product.
+This proves~\eqref{product} and makes endpoint swaps immaterial.
+
+\emph{Positivity.}
+Every factor in~\eqref{product} is nonnegative with no zero row, so
+the product has no zero row. Its determinant is the product of the
+determinants. A within-block factor is invertible. For distinct blocks,
+a probability table has rank one precisely when it is the outer product
+of its row and column sums, that is, when the bits are independent.
+Thus $A_\sigma$ has rank two under the stated dependence condition and
+rank one otherwise.
+
+For the positive eigenvalues $\lambda_j$ of $X_\sigma$ we have
+$\sum_j\lambda_j^n\le(\sum_j\lambda_j)^n$, strictly if there are at
+least two, by the mixed terms. This is the direction needed in (30),
+reversing the comparison printed in \cite[(27)--(28), p.~5]{ccl}.
+The rank-one criterion also appears in \cite[Appendix~B, p.~7]{ccl}.
+Since $X_\sigma$ has the rank of $A_\sigma$, the ordered claim follows.
+Averaging nonnegative terms proves the last assertion.
+\end{proof}
+
+\section{Consequences}
+\begin{corollary}
+Let $a,b\ge2$ be integers and $z$ a complex number of modulus one.
+The state on $D=a+b$ qubits with amplitudes $z^{xy}/2$ on the strings
+of $a$ copies of bit $x$ followed by $b$ copies of bit $y$, and zero
+elsewhere, is irreducibly entangled exactly when $z\ne1$. For each
+ordering $\sigma$ its open graph matrix is $A_\sigma=2^{-D}ee^{\mathsf T}$
+in paired order $00,01,10,11$, with $e=(1,0,0,1)^{\mathsf T}$.
+Both monotones of Carrozza, Chevrier and Lionni vanish at every
+integer order $n\ge2$.
+\end{corollary}
+\begin{proof}
+The coefficient determinant is $(z-1)/4$. In~\eqref{product} a step
+within one block contributes $I_2/2$, and a crossing contributes $Q/2$
+where $Q$ is the matrix with all entries $1/2$. There is a crossing
+and $Q^2=Q$, so the product is $2^{1-D}Q$. Apply Theorem~\ref{main}.
+\end{proof}
+For $(2,2)$ and $(3,3)$ these are special cases of Bai and Wang
+\cite[(2), p.~2, and p.~6]{bw}. Taking $a=2$, $b=D-2$ and $z=-1$
+answers both questions negatively for every $D\ge4$.
+
+\begin{corollary}
+Given any simple graph on $m\ge2$ vertices and integers
+$r_i\ge2$ for its vertices $i$, there is an irreducibly entangled state
+with $r_i$ qubits at vertex $i$ for which the ordered monotone of Carrozza,
+Chevrier and Lionni is positive at any integer order $n\ge2$ precisely
+when each change of vertex in the qubit ordering follows an edge.
+\end{corollary}
+\begin{proof}
+Write $E$ for the edge set. Choose $0<\epsilon<1/(1+|E|)$ and set
+\[
+ p(x)=2^{-m}\Big(1+\epsilon\sum_{ij\in E}(-1)^{x_i+x_j}\Big).
+\]
+Since the sum is at least $-|E|$, all probabilities are positive. Each sign sums
+to zero over either incident bit. Thus the bits are fair, the mass is one,
+and $P_{ij}(u,v)$ for $i\ne j$ is $1/4$ off edges and
+$(1+\epsilon(-1)^{u+v})/4$ on edges. Dependence holds precisely on edges.
+
+In (2) choose $c_x=\sqrt{p(x)}$ except at the all-one string, where
+we take the negative square root. Across any block cut the minor on
+the all-zero and all-one rows and columns has three positive entries
+and a negative lower right entry. Its determinant is negative.
+Theorem~\ref{main} now gives both claims.
+\end{proof}
+For a star with four leaves and two qubits per vertex, visiting all
+four leaves requires at least three occurrences of the center to
+separate them. Only two are available. Consequently even a connected
+graph of pairwise dependencies can give a zero color average.
+
+At the other extreme, every ordering detects entanglement exactly
+when the graph is complete. Indeed, any missing edge can be placed
+first in an ordering, and a complete graph permits every transition.
+
+\paragraph{How much averaging helps.}
+Take three blocks $X,Y,Z$ of two qubits each and set $c_{xyz}$ in
+(2) to $1/\sqrt{200}$ times $7$ if all bits agree, $1$ if $x=z\ne y$,
+and $5$ otherwise. The $XY$ and $YZ$ tables have diagonal entries
+$74/200$ and off-diagonal entries $26/200$. The $XZ$ table is uniform.
+Every block cut crosses a dependent pair. A rank-one coefficient
+matrix would make the two sides independent, so the state is irreducible. To avoid an $XZ$ or $ZX$ step, each of the three gaps
+around the two $Y$'s must be empty or contain just one kind of letter.
+With two occupied gaps there are six placements of $XX,ZZ$.
+With three, there are two choices of the doubled letter kept together
+and three choices of its gap. Each of the twelve words gives $2^3$
+qubit orderings. Hence exactly $96$ of $720$ orderings give a positive
+value, and so does the color average.
+
+\paragraph{What the matrices cannot distinguish.}
+Take any product probability law on $m\ge2$ nonconstant bits and
+repeat bit $i$ on $r_i\ge2$ qubits as in (2). The positive square roots
+of the probabilities factor over the blocks. Changing just the sign
+at the all-one string makes every block cut have rank at least two,
+by the same minor as in Corollary~3. Yet~\eqref{product} is unchanged.
+Thus even the complete list of open matrices cannot decide
+irreducibility on this family.
+
+\paragraph{Formal scope.}
+\begin{sloppypar}
+In the \href{https://github.com/the-omega-institute/trureturing/blob/d62fe655143e32365cbd5eb47a2a5498d5de3931/D5/S3/Quantum/Entanglement/MultipartiteMonotones/CarrozzaChevrierLionniConverseRefutation.lean}{Lean source for the four-qubit case},
+\texttt{result} negates the disjunction of the two universal converses
+using $n=2$ and the identity ordering for the ordered case. For state~(1), the lemmas
+\texttt{cluster\_irreducible}, \texttt{cluster\_ordered\_zero} and
+\texttt{cluster\_averaged\_zero} establish irreducibility and vanishing
+for every $n\ge2$, including all permutations in the ordered case.
+The general results and the count above have written proofs.
+\end{sloppypar}
+\newpage
+\begingroup
+\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt}
+\bibitem{ccl} S. Carrozza, J. Chevrier and L. Lionni,
+\emph{Detection of genuine multipartite entanglement by means of entanglement monotones},
+\href{https://arxiv.org/abs/2611.27660v1}{arXiv:2611.27660v1} (2026).
+The question also appears on p.~5 of
+\href{https://arxiv.org/abs/2611.27660v2}{v2}.
+\bibitem{lu} S. Carrozza, J. Chevrier and L. Lionni,
+\emph{Tensor invariants for multipartite entanglement classification},
+\href{https://arxiv.org/abs/2604.02269v4}{arXiv:2604.02269v4} (2026).
+\bibitem{br} H. J. Briegel and R. Raussendorf,
+\emph{Persistent entanglement in arrays of interacting particles},
+\href{https://arxiv.org/abs/quant-ph/0004051v2}{arXiv:quant-ph/0004051v2}
+(2000), published in \href{https://doi.org/10.1103/PhysRevLett.86.910}{Phys. Rev. Lett. 86, 910 (2001)}.
+\bibitem{gw} G. Gour and N. R. Wallach,
+\emph{All Maximally Entangled Four Qubits States},
+\href{https://arxiv.org/abs/1006.0036v2}{arXiv:1006.0036v2} (2010).
+\bibitem{mel} D. Melnikov, J. Oliveira, H. Sati and V. K. Singh,
+\emph{Topology-inspired signals of multipartite entanglement},
+\href{https://arxiv.org/abs/2612.12047v2}{arXiv:2612.12047v2} (2026).
+\bibitem{adt} R. Augusiak, M. Demianowicz, J. Tura and A. Ac\'in,
+\emph{Entanglement and nonlocality are inequivalent for any number of particles},
+\href{https://arxiv.org/abs/1407.3114v2}{arXiv:1407.3114v2} (2014).
+\bibitem{ru} O. Rudolph, \emph{Further results on the cross norm criterion for separability},
+\href{https://arxiv.org/abs/quant-ph/0202121v1}{arXiv:quant-ph/0202121v1} (2002).
+\bibitem{cw} K. Chen and L.-A. Wu, \emph{A matrix realignment method for recognizing entanglement},
+\href{https://arxiv.org/abs/quant-ph/0205017v5}{arXiv:quant-ph/0205017v5} (2003).
+\bibitem{aub} G. Aubrun and I. Nechita, \emph{Realigning random states},
+\href{https://arxiv.org/abs/1203.3974v1}{arXiv:1203.3974v1} (2012).
+\bibitem{will} M. S. Williamson, M. Ericsson, M. Johansson, E. Sj\"oqvist,
+A. Sudbery, V. Vedral and W. K. Wootters,
+\emph{Geometric local invariants and pure three-qubit states},
+\href{https://arxiv.org/abs/1102.4222v2}{arXiv:1102.4222v2} (2011).
+\bibitem{bsl} U. T. Bhosale, K. V. Shuddhodan and A. Lakshminarayan,
+\emph{Using Partial Transpose and Realignment to generate Local Unitary Invariants},
+\href{https://arxiv.org/abs/1301.4082v3}{arXiv:1301.4082v3} (2013).
+\bibitem{bw} Y.-K. Bai and Z. D. Wang,
+\emph{Multipartite entanglement in four-qubit cluster-class states},
+\href{https://arxiv.org/abs/0709.4642v3}{arXiv:0709.4642v3} (2008).
+\end{thebibliography}
+\endgroup
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
